@@ -29,7 +29,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - - name: Run Playwright tests
-          run: npx playwright test tests/Admin.spec.js tests/ApiLogin.spec.js
+          run: > 
+          npx playwright test tests/Admin.spec.js tests/ApiLogin.spec.js
 
 
       - name: Upload HTML report
