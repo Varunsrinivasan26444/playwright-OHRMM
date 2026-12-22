@@ -16,8 +16,8 @@ test.describe('Admin - User Management', () => {
     await admin.expectUserRow({ username: 'Admin', role: 'Admin', status: 'Enabled' });
   });
 
-  
-  test('Filter by User Role "ESS" shows only ESS users', async ({ admin }) => {
+
+  test('Filter by User Role "ESS" shows only Employee users', async ({ admin }) => {
     await admin.selectUserRole('ESS');
     await admin.search();
     await admin.expectEveryRow('role', 'ESS');
