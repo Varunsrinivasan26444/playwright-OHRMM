@@ -3,6 +3,7 @@ const { validUser } = require('./credentials.json');
 const { PimPage } = require('../pages/PimPage');
 const { AdminPage } = require('../pages/AdminPage');
 const { LoginPage } = require('../pages/LoginPage');
+const { TimePage } = require('../pages/TimePage');
 const { UsersApi } = require('../api/UsersApi');
 
 const test = base.test.extend({
@@ -26,6 +27,10 @@ const test = base.test.extend({
 
   admin: async ({ loggedInPage }, use) => {
     await use(new AdminPage(loggedInPage));
+  },
+
+  time: async ({ loggedInPage }, use) => {
+    await use(new TimePage(loggedInPage));
   },
 
   // Runs in its own browser context so the API session never shares cookies with the test's `page`.
